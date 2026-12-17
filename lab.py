@@ -5,10 +5,6 @@ from itertools import product
 import numpy as np
 
 
-def todo(name):
-    raise NotImplementedError(f"Complete {name} in lab.py · 请在 lab.py 补全 {name}")
-
-
 def v6():
     """Measure transfer after a template shift and enumerate paired seed resamples."""
     X = np.array([[1., 0.], [-1., 0.], [0., 1.], [0., -1.]])
@@ -19,8 +15,7 @@ def v6():
     pred = A @ W
 
     def r2(y, estimate):
-        # TODO r2 · See README.md for the exercise.
-        return todo("r2")
+        return 1 - ((estimate-y)**2).sum() / ((y-y.mean(axis=0))**2).sum()
 
     v = np.array([1., 0.]) @ W
     d = [-.20, .04, -.08, -.12]
